@@ -1,0 +1,13 @@
+<idea-plugin>
+  <id>com.example.llm.sizer.rider</id>
+  <name>LLM Sizer Rider</name>
+  <version>0.0.1</version>
+  <vendor email="support@example.com" url="https://example.com">Example</vendor>
+  <idea-version since-build="241" until-build="999.*" />
+  <description><![CDATA[
+    Rider companion starter for LLM Sizer prompt routing and model-tier suggestions.
+  ]]></description>
+  <extensions defaultExtensionNs="com.intellij">
+    <toolWindow id="LLMSizer" secondary="false" icon="AllIcons.General.Add" anchor="right" factoryClass="com.example.llm.sizer.rider.ToolWindowFactory" />
+  </extensions>
+</idea-plugin>

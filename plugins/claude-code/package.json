@@ -1,0 +1,12 @@
+{
+  "name": "llm-sizer-claude-code",
+  "version": "0.0.1",
+  "description": "Claude Code companion for LLM Sizer heuristic output.",
+  "type": "module",
+  "bin": {
+    "llm-sizer-claude": "./cli.js"
+  },
+  "scripts": {
+    "start": "node cli.js"
+  }
+}

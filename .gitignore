@@ -1,0 +1,40 @@
+# Local configuration — copy config.example.js to create this
+config.js
+
+# ONNX model weights (public Hugging Face asset, fetched via setup instructions)
+lib/models/
+
+# ONNX Runtime WASM binaries (public ONNX Runtime release assets, ort 1.24.3)
+# Required: ort-wasm.wasm, ort-wasm-simd.wasm — fetch from onnxruntime-web package.
+lib/*.wasm
+lib/*.mjs
+
+# Vendored Transformers.js bundle (fetched via setup instructions)
+lib/transformers.js
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+.idea/
+
+# Node (if a build step is added later)
+node_modules/
+dist/
+
+# Local private docs — not for public repo
+docs/private/
+
+# Project-local Claude instructions — kept out of the public repo
+CLAUDE.md
+
+# Project-local Claude agent config
+.claude/
+
+# Obsolete/exploratory dev scripts and internal planning docs (kept local)
+scripts/download-ort-asyncify.js
+scripts/download-use-lite.js
+docs/PLAN.md
+docs/FIREFOX-INFERENCE-OPTIONS.md

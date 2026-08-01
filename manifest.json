@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "LLM Power Router",
+  "version": "1.0",
+  "description": "Completely local, private semantic analysis of prompts.",
+  "permissions": ["activeTab", "tabs", "storage"],
+  "host_permissions": [
+    "*://chat.openai.com/*",
+    "*://chatgpt.com/*",
+    "*://claude.ai/*",
+    "*://gemini.google.com/*",
+    "*://perplexity.ai/*",
+    "https://llmsizer.dev/*",
+    "https://plugins.llmsizer.dev/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chat.openai.com/*",
+        "*://chatgpt.com/*",
+        "*://claude.ai/*",
+        "*://gemini.google.com/*",
+        "*://perplexity.ai/*"
+      ],
+      "js": ["content-overlay.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src https://llmsizer.dev https://plugins.llmsizer.dev"
+  }
+}

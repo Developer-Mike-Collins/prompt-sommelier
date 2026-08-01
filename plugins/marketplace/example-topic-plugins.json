@@ -1,0 +1,24 @@
+[
+  {
+    "id": "python-dev",
+    "label": "Python Development Plugin",
+    "domains": ["example\\.com"],
+    "topics": ["python", "fastapi", "pandas", "pytest"],
+    "tier": "Tier 3: Heavy Frontier Model",
+    "className": "tier-3",
+    "reason": "Applied the Python topic plugin for backend and data-engineering guidance.",
+    "lora": "python-dev-v1",
+    "promptBias": "Prefer Pythonic patterns, tests, async workflows, and production-ready examples."
+  },
+  {
+    "id": "web-platforms",
+    "label": "Web + Hosting Plugin",
+    "domains": ["example\\.com"],
+    "topics": ["react", "node", "aws", "vercel", "hosting"],
+    "tier": "Tier 2: Medium Efficiency Model",
+    "className": "tier-2",
+    "reason": "Applied the web-and-hosting plugin for frontend, deployment, and site-ops guidance.",
+    "lora": "web-hosting-v1",
+    "promptBias": "Prefer React, Node, modern web architecture, and deployment best practices."
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "LLM Power Router (Safari)",
+  "version": "1.0",
+  "description": "Safari WebExtension-compatible version of the LLM Sizer helper.",
+  "permissions": ["activeTab", "tabs", "storage"],
+  "host_permissions": [
+    "*://chat.openai.com/*",
+    "*://chatgpt.com/*",
+    "*://claude.ai/*",
+    "*://gemini.google.com/*",
+    "*://perplexity.ai/*",
+    "https://llmsizer.dev/*",
+    "https://plugins.llmsizer.dev/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chat.openai.com/*",
+        "*://chatgpt.com/*",
+        "*://claude.ai/*",
+        "*://gemini.google.com/*",
+        "*://perplexity.ai/*"
+      ],
+      "js": ["content-overlay.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src https://llmsizer.dev https://plugins.llmsizer.dev"
+  }
+}

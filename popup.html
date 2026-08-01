@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://llmsizer.dev https://plugins.llmsizer.dev; base-uri 'none'; form-action 'none'">
+  <style>
+    body { width: 340px; font-family: 'DejaVu Sans Mono', 'Courier New', monospace; padding: 15px; margin: 0; background: linear-gradient(145deg, #07111f, #101d31); color: #edf4ff; }
+    h3 { margin-top: 0; color: #f8fbff; font-size: 1.15rem; }
+    textarea { width: 100%; height: 90px; box-sizing: border-box; resize: none; border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 10px; padding: 8px; font-size: 0.9rem; background: rgba(8, 13, 24, 0.82); color: #eff6ff; font-family: 'DejaVu Sans Mono', 'Courier New', monospace; }
+    button { width: 100%; margin-top: 10px; padding: 10px; background: linear-gradient(135deg, #7c3aed, #22d3ee); color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+    button:hover { filter: brightness(1.05); }
+    button:disabled { background: #aaa; cursor: not-allowed; }
+    .status-msg { font-size: 0.8rem; color: #c7d2fe; margin-top: 5px; text-align: center; }
+    .control-grid { display: grid; gap: 8px; margin-top: 10px; }
+    .toggle-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 10px; background: rgba(8, 13, 24, 0.82); font-size: 0.82rem; }
+    .toggle-card small { color: #c7d2fe; display: block; margin-top: 2px; }
+    .toggle-card input { width: 18px; height: 18px; accent-color: #22d3ee; }
+    .page-hint { margin-top: 10px; padding: 10px; border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 8px; background: rgba(8, 13, 24, 0.82); font-size: 0.82rem; line-height: 1.35; color: #eff6ff; }
+    .theme-note { margin-top: 8px; font-size: 0.75rem; color: #c7d2fe; }
+    .page-hint strong { color: #111; }
+    .page-hint .tag { display: inline-block; margin-top: 6px; padding: 4px 8px; border-radius: 999px; background: #eef4ff; color: #1246a3; font-size: 0.75rem; font-weight: 700; }
+    .result { margin-top: 15px; padding: 12px; border-radius: 6px; border: 1px solid transparent; display: none; }
+    .tier-1 { background: #e6f4ea; border-color: #34a853; color: #137333; }
+    .tier-2 { background: #fef7e0; border-color: #fbbc04; color: #b06000; }
+    .tier-3 { background: #fce8e6; border-color: #ea4335; color: #c5221f; }
+    .tier-title { font-weight: bold; font-size: 1rem; margin-bottom: 4px; }
+    .reasoning { font-size: 0.8rem; line-height: 1.3; opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <h3>LLM Routing Engine</h3>
+  <textarea id="promptInput" placeholder="Paste user prompt to analyze complexity..."></textarea>
+  <button id="analyzeBtn" disabled>Loading Local Engine...</button>
+  <div id="status" class="status-msg">Initializing local ONNX variables...</div>
+
+  <div class="control-grid">
+    <label class="toggle-card" for="darkModeEnabled">
+      <span>Dark mode <small>Use the darker theme for the popup and overlay.</small></span>
+      <input id="darkModeEnabled" type="checkbox">
+    </label>
+    <label class="toggle-card" for="overlayEnabled">
+      <span>Show floating overlay <small>Keep the helper visible on the page.</small></span>
+      <input id="overlayEnabled" type="checkbox">
+    </label>
+    <label class="toggle-card" for="requireClickToOpen">
+      <span>Require click to open <small>Only reveal the overlay when you choose.</small></span>
+      <input id="requireClickToOpen" type="checkbox">
+    </label>
+  </div>
+
+  <div id="pageHint" class="page-hint">Detecting whether this tab is an LLM chat page…</div>
+  <div class="theme-note">Font: <strong>DejaVu Sans Mono</strong> (default, readable, and compact)</div>
+
+  <div id="resultBox" class="result">
+    <div id="tierTitle" class="tier-title"></div>
+    <div id="tierReason" class="reasoning"></div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
